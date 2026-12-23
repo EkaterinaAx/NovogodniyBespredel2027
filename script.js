@@ -467,17 +467,29 @@ function toggleHost(){
 
 /* ===== СОБЫТИЯ ===== */
 $("startBtn").onclick = ()=>{
-  initAudio();
-  if(audioCtx && audioCtx.state==="suspended") audioCtx.resume();
-  state.soundOn = $("soundToggleStart").textContent==="ВКЛ";
-  state.volume = +$("volumeStart").value/100;
-  musicOn = state.soundOn;
-  saveState();
-  showScreen("game");
-  renderQuestion();
-  burstConfetti(150);
-  sfxFanfare();
-  if(musicOn) startMusic();
+  try{
+    console.log("🎅 Старт игры...");
+    initAudio();
+    if(audioCtx && audioCtx.state === "suspended"){
+      audioCtx.resume().then(()=>console.log("🔊 Audio resumed"));
+    }
+    // Надёжное определение состояния звука (не по тексту кнопки)
+    const soundBtn = $("soundToggleStart");
+    state.soundOn = soundBtn.textContent.trim() === "ВКЛ";
+    state.volume = (+$("volumeStart").value) / 100;
+    musicOn = state.soundOn;
+    saveState();
+
+    showScreen("game");
+    renderQuestion();
+    burstConfetti(150);
+    sfxFanfare();
+    if(musicOn) startMusic();
+    console.log("✅ Игра запущена");
+  }catch(err){
+    console.error("❌ Ошибка старта:", err);
+    alert("Упс! Что-то пошло не так. Попробуй обновить страницу (F5).\n\n" + err.message);
+  }
 };
 
 $("soundToggleStart").onclick = ()=>{
