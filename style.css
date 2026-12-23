@@ -245,3 +245,14 @@ body{
   .timer-ring{width:90px;height:90px;top:-45px}
   .timer-text{font-size:2rem}
 }
+/* Декоративные элементы НЕ должны перехватывать клики */
+.tree, .santa, .garland, #snowCanvas, #confettiCanvas {
+  pointer-events: none !important;
+}
+
+/* Убедимся, что кнопки всегда кликабельны */
+.btn, .mini-btn, .answer {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 60;
+}
