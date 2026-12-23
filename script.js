@@ -494,7 +494,9 @@ $("startBtn").onclick = ()=>{
 
 $("soundToggleStart").onclick = ()=>{
   const b = $("soundToggleStart");
-  b.textContent = b.textContent==="ВКЛ" ? "ВЫКЛ" : "ВКЛ";
+  const isOn = b.textContent.trim() === "ВКЛ";
+  b.textContent = isOn ? "ВЫКЛ" : "ВКЛ";
+  sfxClick();
 };
 
 $("nextBtn").onclick = nextQuestion;
