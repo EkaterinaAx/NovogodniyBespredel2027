@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11102b">
+  <meta name="description" content="Новогодний беспредел 2027 — праздничная интерактивная викторина из 20 вопросов!">
+  <title>НОВОГОДНИЙ БЕСПРЕДЕЛ 2027 🎄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+    <section class="screen active" id="startScreen">
+      <div class="decoration">🎄 ✨ 🎅 ✨ 🎄</div>
+
+      <div class="year">2027</div>
+
+      <h1 class="main-title">
+        НОВОГОДНИЙ<br>
+        <span>БЕСПРЕДЕЛ</span>
+      </h1>
+
+      <p class="subtitle">
+        Мозг ушёл на каникулы.<br>
+        Остались только шампанское и интуиция!
+      </p>
+
+      <div class="party-icons">🥂 🎁 🍊 🎉</div>
+
+      <div class="welcome-card">
+        <p>🎯 20 вопросов</p>
+        <p>🧠 4 варианта ответа</p>
+        <p>😂 20 порций юмора</p>
+        <p>🏆 1 шанс стать легендой</p>
+      </div>
+
+      <button class="main-button" id="startButton">
+        🎄 НАЧАТЬ БЕСПРЕДЕЛ!
+      </button>
+
+      <p class="footer-note">Пристегните мозг. Если найдёте.</p>
+    </section>
+
+    <!-- ЭКРАН ВИКТОРИНЫ -->
+    <section class="screen" id="quizScreen">
+
+      <header class="quiz-header">
+        <div class="quiz-logo">🎄 НОВОГОДНИЙ БЕСПРЕДЕЛ</div>
+
+        <div class="progress-info">
+          <span id="questionCounter">ВОПРОС 1 ИЗ 20</span>
+          <span id="scoreCounter">⭐ 0 правильных</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </header>
+
+      <div class="question-card">
+        <div class="question-number" id="questionNumber">
+          ВОПРОС №1
+        </div>
+
+        <h2 class="question-category" id="questionCategory"></h2>
+
+        <h3 class="question-text" id="questionText"></h3>
+
+        <div class="answers" id="answersContainer"></div>
+
+        <div class="feedback hidden" id="feedback">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p id="feedbackComment"></p>
+        </div>
+
+        <button class="main-button next-button hidden" id="nextButton">
+          СЛЕДУЮЩИЙ ВОПРОС →
+        </button>
+      </div>
+
+      <p class="quiz-footer">✨ Удача любит подготовленных. Но сегодня решает интуиция! ✨</p>
+
+    </section>
+
+    <!-- ФИНАЛЬНЫЙ ЭКРАН -->
+    <section class="screen" id="finalScreen">
+
+      <div class="final-icons">🎉 🎄 🥂 🎁 🎉</div>
+
+      <div class="final-year">2027</div>
+
+      <h1 class="final-title">
+        ПОЗДРАВЛЯЕМ!<br>
+        <span>ВЫ ВЫЖИЛИ!</span>
+      </h1>
+
+      <p class="final-subtitle">
+        Ваш мозг прошёл 20 испытаний и официально заслужил новогодний отпуск!
+      </p>
+
+      <div class="result-card">
+        <div class="result-label">ВАШ РЕЗУЛЬТАТ</div>
+
+        <div class="result-score">
+          <span id="finalScore">0</span>
+          <span class="result-total">/ 20</span>
+        </div>
+
+        <div class="result-percent" id="finalPercent">0%</div>
+
+        <div class="result-message" id="resultMessage"></div>
+      </div>
+
+      <div class="final-wish">
+        ❤️ Пусть в новом году будет больше радости,
+        путешествий, любви, денег и мира в наших домах!
+      </div>
+
+      <button class="main-button" id="restartButton">
+        🔄 ПРОЙТИ ЕЩЁ РАЗ
+      </button>
+
+      <button class="share-button" id="shareButton">
+        🎉 ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ
+      </button>
+
+      <p class="footer-note">До встречи в следующем новогоднем беспределе!</p>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
