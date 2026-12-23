@@ -93,16 +93,19 @@ function initAudio(){
 }
 
 function playTone(freq, duration=0.2, type="sine", vol=0.3, delay=0){
-  if(!state.soundOn || !audioCtx) return;
-  const t = audioCtx.currentTime + delay;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = type; osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(vol*state.volume, t+0.01);
-  gain.gain.exponentialRampToValueAtTime(0.001, t+duration);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(t); osc.stop(t+duration+0.05);
+  try{
+    if(!state.soundOn || !audioCtx) return;
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(vol*state.volume, t+0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, t+duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t+duration+0.05);
+  }catch(e){ console.warn("playTone error:", e); }
 }
 
 function sfxCorrect(){
