@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 НОВОГОДНИЙ БЕСПРЕДЕЛ 2027 🎄</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Фоновые слои -->
+<canvas id="snowCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+<div class="garland" id="garland"></div>
+<div class="tree" id="tree">🎄</div>
+<div class="santa" id="santa">🎅</div>
+
+<!-- ===== СТАРТОВЫЙ ЭКРАН ===== -->
+<section class="screen active" id="startScreen">
+  <div class="start-box">
+    <div class="flash">⚡ ВНИМАНИЕ! ВНИМАНИЕ! ⚡</div>
+    <h1 class="title-main">🎄 НОВОГОДНИЙ БЕСПРЕДЕЛ 2027 🎄</h1>
+    <p class="subtitle">Начинается главная интеллектуальная катастрофа уходящего года!</p>
+    <p class="subtitle-small">20 вопросов · 0 гарантий адекватности · 100% новогоднего безумия!</p>
+    <p class="tagline">Мозг ушёл на каникулы. Остались только шампанское и интуиция!</p>
+    <button class="btn btn-start" id="startBtn">🎅 НАЧАТЬ ПРАЗДНИЧНЫЙ БЕСПРЕДЕЛ</button>
+    <div class="hint-row">
+      <span>🎧 Звук: <button class="mini-btn" id="soundToggleStart">ВКЛ</button></span>
+      <span>🔊 <input type="range" id="volumeStart" min="0" max="100" value="60"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ИГРОВОЙ ЭКРАН ===== -->
+<section class="screen" id="gameScreen">
+  <div class="game-header">
+    <div class="hud">
+      <div class="hud-item">🎯 Вопрос <span id="qNum">1</span>/20</div>
+      <div class="hud-item">⭐ Баллы: <span id="score">0</span></div>
+      <div class="hud-item">✅ Правильно: <span id="correctCount">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="controls-top">
+      <button class="mini-btn" id="prevBtn" title="Предыдущий (←)">⏮ Назад</button>
+      <button class="mini-btn" id="pauseBtn" title="Пауза (P)">⏸ Пауза</button>
+      <button class="mini-btn" id="skipBtn" title="Пропустить (S)">⏭ Пропустить</button>
+      <button class="mini-btn" id="revealBtn" title="Показать ответ (R)">💡 Ответ</button>
+      <button class="mini-btn" id="fsBtn" title="Полный экран (F)">⛶</button>
+      <button class="mini-btn" id="soundToggleGame">🔊</button>
+      <button class="mini-btn" id="hostBtn" title="Панель ведущего (V)">🎛</button>
+    </div>
+  </div>
+
+  <div class="question-card" id="questionCard">
+    <div class="timer-ring" id="timerRing">
+      <svg viewBox="0 0 120 120">
+        <circle class="timer-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="timer-fg" id="timerFg" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <div class="timer-text" id="timerText">20</div>
+    </div>
+    <h2 class="question-text" id="questionText">Вопрос</h2>
+    <div class="answers" id="answers"></div>
+    <div class="comment" id="comment"></div>
+    <button class="btn btn-next hidden" id="nextBtn">Следующий вопрос ➡</button>
+  </div>
+</section>
+
+<!-- ===== ФИНАЛЬНЫЙ ЭКРАН ===== -->
+<section class="screen" id="finalScreen">
+  <div class="final-box">
+    <h1 class="title-main">🎉 ПОЗДРАВЛЯЕМ! ВЫ ВЫЖИЛИ! 🎉</h1>
+    <p class="subtitle">Ваш мозг прошёл 20 испытаний и официально заслужил новогодний отпуск!</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="finalScore">0</div><div class="stat-label">БАЛЛОВ</div></div>
+      <div class="stat"><div class="stat-num" id="finalCorrect">0</div><div class="stat-label">ПРАВИЛЬНЫХ</div></div>
+      <div class="stat"><div class="stat-num" id="finalPercent">0%</div><div class="stat-label">ТОЧНОСТЬ</div></div>
+    </div>
+    <div class="rank" id="rank">ЗВАНИЕ</div>
+    <p class="rank-desc" id="rankDesc">Описание</p>
+    <div class="final-buttons">
+      <button class="btn btn-start" id="replayBtn">🎉 ПРОЙТИ ЕЩЁ РАЗ</button>
+      <button class="btn btn-hny" id="hnyBtn">🎄 С НОВЫМ ГОДОМ!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПАНЕЛЬ ВЕДУЩЕГО ===== -->
+<div class="host-panel hidden" id="hostPanel">
+  <div class="host-box">
+    <h2>🎛 Панель ведущего</h2>
+    <div class="host-grid">
+      <button class="mini-btn" id="hostPause">⏸ Пауза/Продолжить</button>
+      <button class="mini-btn" id="hostReset">🔄 Сброс игры</button>
+      <button class="mini-btn" id="hostReveal">💡 Показать ответ</button>
+      <button class="mini-btn" id="hostSkip">⏭ Пропустить вопрос</button>
+      <button class="mini-btn" id="hostFinal">🏁 К финалу</button>
+      <button class="mini-btn" id="hostClose">✖ Закрыть</button>
+    </div>
+    <div class="host-row">
+      <label>Перейти к вопросу:</label>
+      <input type="number" id="hostJump" min="1" max="20" value="1">
+      <button class="mini-btn" id="hostJumpBtn">GO</button>
+    </div>
+    <div class="host-row">
+      <label>Таймер (сек):</label>
+      <input type="number" id="hostTimer" min="5" max="120" value="20">
+      <button class="mini-btn" id="hostTimerBtn">Применить</button>
+    </div>
+    <div class="host-row">
+      <label>Баллы:</label>
+      <button class="mini-btn" id="hostPlus">+1</button>
+      <button class="mini-btn" id="hostMinus">−1</button>
+      <span id="hostScore">0</span>
+    </div>
+    <div class="host-row">
+      <label>Громкость:</label>
+      <input type="range" id="hostVolume" min="0" max="100" value="60">
+    </div>
+    <div class="host-row">
+      <label>Музыка:</label>
+      <button class="mini-btn" id="hostMusic">ВКЛ/ВЫКЛ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПАУЗА ===== -->
+<div class="pause-overlay hidden" id="pauseOverlay">
+  <div class="pause-box">
+    <h1>⏸ ПАУЗА</h1>
+    <p>Попейте шампанского. Мы подождём.</p>
+    <button class="btn btn-start" id="resumeBtn">▶ Продолжить</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
