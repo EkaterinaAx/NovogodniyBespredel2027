@@ -267,7 +267,6 @@ function getAudioContext() {
   if (!AudioContextClass) return null;
   try {
     if (!audioContext) audioContext = new AudioContextClass();
-    if (audioContext.state === "suspended") audioContext.resume();
     return audioContext;
   } catch (error) {
     return null;
@@ -277,6 +276,12 @@ function getAudioContext() {
 function playTone(frequency, duration, startAt, waveform = "sine", volume = 0.12) {
   const ctx = getAudioContext();
   if (!ctx) return;
+  // Некоторые браузеры создают AudioContext приостановленным.
+  // Дожидаемся resume(), прежде чем планировать звук.
+  if (ctx.state === "suspended") {
+    ctx.resume().then(() => playTone(frequency, duration, startAt, waveform, volume)).catch(() => {});
+    return;
+  }
   const oscillator = ctx.createOscillator();
   const gain = ctx.createGain();
   const start = Math.max(ctx.currentTime, startAt || ctx.currentTime);
@@ -309,6 +314,10 @@ function playCorrectSound() {
 function playWrongSound() {
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === "suspended") {
+    ctx.resume().then(() => playWrongSound()).catch(() => {});
+    return;
+  }
   const start = ctx.currentTime + 0.015;
   playTone(330, 0.18, start, "triangle", 0.10);
   playTone(247, 0.28, start + 0.16, "triangle", 0.095);
@@ -321,6 +330,10 @@ function playStartSound() {
 function playFinalFanfare() {
   const ctx = getAudioContext();
   if (!ctx) return;
+  if (ctx.state === "suspended") {
+    ctx.resume().then(() => playFinalFanfare()).catch(() => {});
+    return;
+  }
   const start = ctx.currentTime + 0.03;
   const melody = [
     [523.25, 0.00], [659.25, 0.16], [783.99, 0.32],
