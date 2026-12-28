@@ -259,6 +259,84 @@ let answered = false;
 
 const $ = (id) => document.getElementById(id);
 
+// ЗВУКОВЫЕ ЭФФЕКТЫ — генерируются Web Audio API, отдельные аудиофайлы не нужны.
+let audioContext = null;
+
+function getAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return null;
+  try {
+    if (!audioContext) audioContext = new AudioContextClass();
+    if (audioContext.state === "suspended") audioContext.resume();
+    return audioContext;
+  } catch (error) {
+    return null;
+  }
+}
+
+function playTone(frequency, duration, startAt, waveform = "sine", volume = 0.12) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const start = Math.max(ctx.currentTime, startAt || ctx.currentTime);
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(frequency, start);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration + 0.03);
+}
+
+function playNotes(notes, spacing = 0.12, duration = 0.22, waveform = "sine", volume = 0.12) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const start = ctx.currentTime + 0.015;
+  notes.forEach((note, index) => playTone(note, duration, start + index * spacing, waveform, volume));
+}
+
+function playChoiceSound() {
+  playNotes([740, 980], 0.045, 0.075, "triangle", 0.055);
+}
+
+function playCorrectSound() {
+  playNotes([523.25, 659.25, 783.99, 1046.5], 0.105, 0.19, "sine", 0.11);
+}
+
+function playWrongSound() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const start = ctx.currentTime + 0.015;
+  playTone(330, 0.18, start, "triangle", 0.10);
+  playTone(247, 0.28, start + 0.16, "triangle", 0.095);
+}
+
+function playStartSound() {
+  playNotes([523.25, 659.25, 783.99, 1046.5], 0.13, 0.25, "sine", 0.10);
+}
+
+function playFinalFanfare() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const start = ctx.currentTime + 0.03;
+  const melody = [
+    [523.25, 0.00], [659.25, 0.16], [783.99, 0.32],
+    [1046.5, 0.52], [783.99, 0.78], [1046.5, 0.96],
+    [1318.51, 1.18], [1567.98, 1.48], [1318.51, 1.82],
+    [1567.98, 2.08], [2093.0, 2.38]
+  ];
+  melody.forEach(([note, offset]) => {
+    playTone(note, 0.42, start + offset, "triangle", 0.105);
+    playTone(note * 2, 0.30, start + offset, "sine", 0.025);
+  });
+  [523.25, 659.25, 783.99, 1046.5].forEach(note => {
+    playTone(note, 1.15, start + 2.85, "sine", 0.075);
+  });
+}
+
 // ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
 
 function showScreen(screenId) {
@@ -277,6 +355,7 @@ function showScreen(screenId) {
 // ЗАПУСК ВИКТОРИНЫ
 
 function startQuiz() {
+  playStartSound();
   currentQuestion = 0;
   score = 0;
   answered = false;
@@ -348,6 +427,7 @@ function selectAnswer(index) {
   if (answered) return;
 
   answered = true;
+  playChoiceSound();
 
   const question = questions[currentQuestion];
   const buttons = document.querySelectorAll(".answer-button");
@@ -356,6 +436,9 @@ function selectAnswer(index) {
 
   if (isCorrect) {
     score++;
+    window.setTimeout(playCorrectSound, 110);
+  } else {
+    window.setTimeout(playWrongSound, 110);
   }
 
   // Блокируем все ответы и подсвечиваем результат.
@@ -405,6 +488,7 @@ function nextQuestion() {
 // ФИНАЛЬНЫЙ ЭКРАН
 
 function showFinalScreen() {
+  playFinalFanfare();
   $("finalScore").textContent = score;
 
   $("finalPercent").textContent =
